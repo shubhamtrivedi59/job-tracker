@@ -6,8 +6,7 @@ async function main() {
 
     await prisma.application.createMany({
         data: [
-            // your 3 applications from src/lib/applications.ts
-                        {
+            {
                 company: 'Google',
                 role: 'Software Engineer',
                 jobUrl: 'https://careers.google.com/jobs/results/123456-software-engineer/',
@@ -47,4 +46,9 @@ async function main() {
     });
 }
 
-main().finally(() => prisma.$disconnect());
+main()
+    .catch((e) => {
+        console.error(e);
+        process.exitCode = 1;
+    })
+    .finally(() => prisma.$disconnect());

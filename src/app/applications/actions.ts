@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { applicationSchema } from '@/lib/application-schema';
+import { revalidatePath } from 'next/cache';
 
 export type ApplicationFormState = {
     errors?: Partial<Record<keyof z.infer<typeof applicationSchema>, string[]>>;
@@ -31,5 +32,32 @@ export async function createApplication(
         return { message: 'Could not save the application. Please try again.', values };
     }
 
+    revalidatePath('/applications');
+    redirect(`/applications/${id}`);
+}
+
+// `id` is filled in by .bind() on the edit page, never read from the form,
+// so a user can't change which row gets updated by editing hidden fields.
+export async function updateApplication(
+    id: string,
+    _prevState: ApplicationFormState,
+    formData: FormData,
+): Promise<ApplicationFormState> {
+    const values = Object.fromEntries(formData) as Record<string, string>;
+    const result = applicationSchema.safeParse(values);
+
+    if (!result.success) {
+        return { errors: z.flattenError(result.error).fieldErrors, values };
+    }
+
+    try {
+        await prisma.application.update({ where: { id }, data: result.data });
+    } catch (error) {
+        console.error(error);
+        return { message: 'Could not save the application. Please try again.', values };
+    }
+
+    revalidatePath('/applications');
+    revalidatePath(`/applications/${id}`);
     redirect(`/applications/${id}`);
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ApplicationForm from '@/app/components/application-form';
+import { createApplication } from '@/app/applications/actions';
 
 // The static folder "new" wins over the dynamic "[id]" folder, so /applications/new
 // renders this page instead of looking up an application with id "new".
@@ -12,7 +13,7 @@ const NewApplicationPage = () => {
             <h1 className="mt-4 text-2xl font-semibold tracking-tight">New application</h1>
             <p className="mt-1 text-sm text-zinc-500">Track a job you&apos;ve saved or applied to.</p>
 
-            <ApplicationForm />
+            <ApplicationForm action={createApplication} cancelHref="/applications" />
         </main>
     );
 }

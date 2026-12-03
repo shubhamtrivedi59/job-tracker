@@ -60,6 +60,12 @@ const ApplicationDetailPage = async (props: PageProps<'/applications/[id]'>) => 
                                 View job post ↗
                             </a>
                         )}
+                        <Link
+                            href={`/applications/${application.id}/edit`}
+                            className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+                        >
+                            Edit
+                        </Link>
                     </div>
                 </div>
 

@@ -61,3 +61,18 @@ export async function updateApplication(
     revalidatePath(`/applications/${id}`);
     redirect(`/applications/${id}`);
 }
+
+/**
+ * 
+ * @param id The ID of the application to delete.
+ */
+export async function deleteApplication(id:string): Promise<void> {
+    try {
+        await prisma.application.delete({ where: { id } });
+    } catch (error) {
+        console.error(error);
+        throw new Error('Could not delete the application. Please try again.');
+    }
+    revalidatePath('/applications');
+    redirect('/applications');
+}

@@ -4,6 +4,8 @@ import { getApplicationById } from '@/lib/applications';
 import { formatDate } from '@/lib/format';
 import StatusBadge from '@/components/status-badge';
 import type { Permit } from '@/generated/prisma/enums';
+import Button from '@/app/components/button';
+import { deleteApplication } from '../actions';
 
 const permitLabels: Record<Permit, string> = {
     YES: 'Supports work permits',
@@ -66,6 +68,12 @@ const ApplicationDetailPage = async (props: PageProps<'/applications/[id]'>) => 
                         >
                             Edit
                         </Link>
+                        
+                        <form action={deleteApplication.bind(null, application.id)}>
+                            <Button variant="danger" >
+                                Delete
+                            </Button>
+                        </form>
                     </div>
                 </div>
 

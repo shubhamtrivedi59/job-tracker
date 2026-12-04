@@ -12,6 +12,7 @@ I have very little backend experience (servers, server-side APIs, databases, aut
 - Relate backend ideas to frontend things I already know when possible.
 - Guide, don't build for me. Give small steps, let me write the code, then review it. Only write code when I ask, and keep it small and explained.
 - Pace: build-first. Keep theory to a few lines just before it is needed; skip non-critical warm-up exercises and quizzes (asked 2026-10-24).
+- Step format: brief. 2–3 lines of "why" that always include the real-world benefit (who uses this in a real product and what problem it solves), then a short numbered "Do" checklist (one line per item), then "Check" commands. No long tables or edge-case essays up front; save detail for the code review or when I ask (asked 2026-12-04).
 - After each step, tell me how to check that it works (what to run, what to look at in the browser, terminal or database).
 - When something goes wrong, help me read the error and debug it rather than just fixing it.
 - At the end of each milestone: a short recap, 3–5 interview questions about it, and a suggested commit message.

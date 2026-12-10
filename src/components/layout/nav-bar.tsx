@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
-import ActiveNavLinks from '@/components/active-nav-links';
-import NavLinkList from '@/components/nav-link-list';
+import ActiveNavLinks from '@/components/layout/active-nav-links';
+import NavLinkList from '@/components/layout/nav-link-list';
+import UserMenu from '@/features/auth/components/user-menu';
 
 const NavBar = () => {
     return (
@@ -17,6 +18,9 @@ const NavBar = () => {
                     streams in; until then the same links render without a highlight. */}
                 <Suspense fallback={<NavLinkList pathname={null} />}>
                     <ActiveNavLinks />
+                </Suspense>
+                <Suspense fallback={null}>
+                    <UserMenu />
                 </Suspense>
             </nav>
         </header>

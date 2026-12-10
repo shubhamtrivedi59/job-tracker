@@ -42,4 +42,18 @@ model Application {
   notes         String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade) // Cascade means deleting all the applications when the user is deleted
+
+  @@index([userId])
+}
+model User {
+  id           String        @id @default(cuid())
+  githubId     String        @unique
+  name         String?
+  email        String?       @unique
+  image        String?
+  applications Application[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }

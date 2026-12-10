@@ -2,8 +2,8 @@
 
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { prisma } from '@/lib/prisma';
-import { applicationSchema } from '@/lib/application-schema';
+import {insertApplication, updateApplicationById, deleteApplicationById} from '@/features/applications/data';
+import { applicationSchema } from '@/features/applications/schema';
 import { revalidatePath } from 'next/cache';
 
 export type ApplicationFormState = {
@@ -25,7 +25,7 @@ export async function createApplication(
 
     let id: string;
     try {
-        const application = await prisma.application.create({ data: result.data });
+        const application = await insertApplication(result.data);
         id = application.id;
     } catch (error) {
         console.error(error);
@@ -51,7 +51,7 @@ export async function updateApplication(
     }
 
     try {
-        await prisma.application.update({ where: { id }, data: result.data });
+        await updateApplicationById(id, result.data);
     } catch (error) {
         console.error(error);
         return { message: 'Could not save the application. Please try again.', values };
@@ -68,7 +68,7 @@ export async function updateApplication(
  */
 export async function deleteApplication(id:string): Promise<void> {
     try {
-        await prisma.application.delete({ where: { id } });
+        await deleteApplicationById(id);
     } catch (error) {
         console.error(error);
         throw new Error('Could not delete the application. Please try again.');

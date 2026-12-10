@@ -3,7 +3,10 @@ import { prisma } from '../src/lib/prisma';
 
 async function main() {
     await prisma.application.deleteMany();   // start clean, so the seed can be re-run
-
+    await prisma.user.deleteMany(); 
+    const demo = await prisma.user.create({
+        data: { githubId: 'demo', name: 'Demo User' },
+    });
     await prisma.application.createMany({
         data: [
             {
@@ -17,6 +20,7 @@ async function main() {
                 recruiterName: 'John Doe',
                 emailUsed: 'john.doe@gmail.com',
                 permitSupport: 'YES',
+                userId: demo.id,
             },
             {
                 company: 'Microsoft',
@@ -29,6 +33,7 @@ async function main() {
                 recruiterName: 'Jane Smith',
                 emailUsed: 'jane.smith@gmail.com',
                 permitSupport: 'YES',
+                userId: demo.id,
             },
             {
                 company: 'Amazon',
@@ -41,6 +46,7 @@ async function main() {
                 recruiterName: 'Alice Johnson',
                 emailUsed: 'alice.johnson@gmail.com',
                 permitSupport: 'YES',
+                userId: demo.id,
             },
         ],
     });

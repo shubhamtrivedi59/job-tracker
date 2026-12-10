@@ -19,3 +19,5 @@ export const applicationSchema = z.object({
     recruiterName: optional(z.string().trim().max(200)),
     notes: optional(z.string().trim().max(5000)),
 });
+
+export type ApplicationInput = z.infer<typeof applicationSchema>;

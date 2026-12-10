@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import ApplicationForm from '@/app/components/application-form';
-import { createApplication } from '@/app/applications/actions';
+import ApplicationForm from '@/features/applications/components/application-form';
+import { createApplication } from '@/features/applications/actions';
 
 // The static folder "new" wins over the dynamic "[id]" folder, so /applications/new
 // renders this page instead of looking up an application with id "new".

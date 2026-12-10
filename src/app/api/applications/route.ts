@@ -1,8 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { applicationSchema } from '@/lib/application-schema';
-import { getApplications } from '@/lib/applications';
-import { prisma } from '@/lib/prisma';
+import { applicationSchema } from '@/features/applications/schema';
+import { insertApplication, getApplications } from '@/features/applications/data';
 
 // GET /api/applications → 200 + JSON array
 export async function GET() {
@@ -32,7 +31,7 @@ export async function POST(request: Request) {
     // 3. Save result.data (cleaned, only known fields), never the raw body.
     let application;
     try {
-        application = await prisma.application.create({ data: result.data });
+        application = await insertApplication(result.data);
     } catch (error) {
         console.error(error);
         return Response.json({ message: 'Could not save the application' }, { status: 500 });

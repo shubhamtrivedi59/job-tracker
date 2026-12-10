@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { getApplications } from '@/lib/applications';
+import { getApplications } from '@/features/applications/data';
 import { formatDate } from '@/lib/format';
-import StatusBadge from '@/components/status-badge';
+import StatusBadge from '@/features/applications/components/status-badge';
 
 const ApplicationsPage = async () => {
     // Runs on the server: a plain function call, no fetch/useEffect/loading state.

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getApplicationById } from '@/lib/applications';
+import { getApplicationById } from '@/features/applications/data';
 import { formatDate } from '@/lib/format';
-import StatusBadge from '@/components/status-badge';
+import StatusBadge from '@/features/applications/components/status-badge';
 import type { Permit } from '@/generated/prisma/enums';
-import Button from '@/app/components/button';
-import { deleteApplication } from '../actions';
+import Button from '@/components/ui/button';
+import { deleteApplication } from '@/features/applications/actions';
 
 const permitLabels: Record<Permit, string> = {
     YES: 'Supports work permits',

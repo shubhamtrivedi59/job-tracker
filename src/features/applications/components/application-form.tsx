@@ -3,7 +3,7 @@
 import { useActionState } from 'react';
 import Link from 'next/link';
 import type { Application } from '@/generated/prisma/client';
-import type { ApplicationFormState } from '@/app/applications/actions';
+import type { ApplicationFormState } from '@/features/applications/actions';
 import { Permit, Status } from '@/generated/prisma/enums';
 import { enumLabel } from '@/lib/format';
 

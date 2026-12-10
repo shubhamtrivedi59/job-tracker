@@ -1,4 +1,4 @@
-import { getApplications } from '@/lib/applications';
+import { getApplications } from '@/features/applications/data';
 
 export async function GET() {
     const applications = await getApplications();

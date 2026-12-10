@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ApplicationForm from '@/app/components/application-form';
-import { updateApplication } from '@/app/applications/actions';
-import { getApplicationById } from '@/lib/applications';
+import ApplicationForm from '@/features/applications/components/application-form';
+import { updateApplication } from '@/features/applications/actions';
+import { getApplicationById } from '@/features/applications/data';
 
 const EditApplicationPage = async (props: PageProps<'/applications/[id]/edit'>) => {
     const { id } = await props.params;

@@ -6,6 +6,7 @@ import StatusBadge from '@/features/applications/components/status-badge';
 import type { Permit } from '@/generated/prisma/enums';
 import Button from '@/components/ui/button';
 import { deleteApplication } from '@/features/applications/actions';
+import { requireUserId } from '@/features/auth/session';
 
 const permitLabels: Record<Permit, string> = {
     YES: 'Supports work permits',
@@ -17,7 +18,8 @@ const permitLabels: Record<Permit, string> = {
 const ApplicationDetailPage = async (props: PageProps<'/applications/[id]'>) => {
     // `id` comes from the URL: /applications/abc → id = 'abc' (always a string).
     const { id } = await props.params;
-    const application = await getApplicationById(id);
+    const userId = await requireUserId();
+    const application = await getApplicationById(userId, id);
 
     // Unknown id → render the 404 page and stop here (notFound() throws).
     if (!application) {

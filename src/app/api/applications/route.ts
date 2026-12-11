@@ -2,10 +2,13 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { applicationSchema } from '@/features/applications/schema';
 import { insertApplication, getApplications } from '@/features/applications/data';
+import { getCurrentUserId } from '@/features/auth/session';
 
 // GET /api/applications → 200 + JSON array
 export async function GET() {
-    const applications = await getApplications();
+    const userId = await getCurrentUserId();
+    if (!userId) return Response.json({ message: 'Unauthorized' }, { status: 401 });
+    const applications = await getApplications(userId);
     return Response.json(applications);
 }
 
@@ -31,7 +34,9 @@ export async function POST(request: Request) {
     // 3. Save result.data (cleaned, only known fields), never the raw body.
     let application;
     try {
-        application = await insertApplication(result.data);
+        const userId = await getCurrentUserId();
+        if (!userId) return Response.json({ message: 'Unauthorized' }, { status: 401 });
+        application = await insertApplication(userId, result.data);
     } catch (error) {
         console.error(error);
         return Response.json({ message: 'Could not save the application' }, { status: 500 });

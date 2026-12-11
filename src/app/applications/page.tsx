@@ -2,10 +2,12 @@ import Link from 'next/link';
 import { getApplications } from '@/features/applications/data';
 import { formatDate } from '@/lib/format';
 import StatusBadge from '@/features/applications/components/status-badge';
+import { requireUserId } from '@/features/auth/session';
 
 const ApplicationsPage = async () => {
+    const userId = await requireUserId();
     // Runs on the server: a plain function call, no fetch/useEffect/loading state.
-    const applications = await getApplications();
+    const applications = await getApplications(userId);
 
     return (
         <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">

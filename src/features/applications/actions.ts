@@ -3,8 +3,10 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import {insertApplication, updateApplicationById, deleteApplicationById} from '@/features/applications/data';
+import { requireUserId } from '@/features/auth/session';
 import { applicationSchema } from '@/features/applications/schema';
 import { revalidatePath } from 'next/cache';
+import { notFound } from 'next/navigation';
 
 export type ApplicationFormState = {
     errors?: Partial<Record<keyof z.infer<typeof applicationSchema>, string[]>>;
@@ -16,6 +18,7 @@ export async function createApplication(
     _prevState: ApplicationFormState,
     formData: FormData,
 ): Promise<ApplicationFormState> {
+    const userId = await requireUserId();
     const values = Object.fromEntries(formData) as Record<string, string>;
     const result = applicationSchema.safeParse(values);
 
@@ -25,7 +28,7 @@ export async function createApplication(
 
     let id: string;
     try {
-        const application = await insertApplication(result.data);
+        const application = await insertApplication(userId, result.data);
         id = application.id;
     } catch (error) {
         console.error(error);
@@ -43,6 +46,7 @@ export async function updateApplication(
     _prevState: ApplicationFormState,
     formData: FormData,
 ): Promise<ApplicationFormState> {
+    const userId = await requireUserId();
     const values = Object.fromEntries(formData) as Record<string, string>;
     const result = applicationSchema.safeParse(values);
 
@@ -51,7 +55,8 @@ export async function updateApplication(
     }
 
     try {
-        await updateApplicationById(id, result.data);
+        const updated = await updateApplicationById(userId, id, result.data);
+        if(!updated) return {message: 'Application not found', values}
     } catch (error) {
         console.error(error);
         return { message: 'Could not save the application. Please try again.', values };
@@ -68,7 +73,9 @@ export async function updateApplication(
  */
 export async function deleteApplication(id:string): Promise<void> {
     try {
-        await deleteApplicationById(id);
+        const userId = await requireUserId();
+        const deleted =await deleteApplicationById(userId, id);
+        if(!deleted) notFound();
     } catch (error) {
         console.error(error);
         throw new Error('Could not delete the application. Please try again.');

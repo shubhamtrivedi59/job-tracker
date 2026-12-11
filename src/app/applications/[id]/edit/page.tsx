@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation';
 import ApplicationForm from '@/features/applications/components/application-form';
 import { updateApplication } from '@/features/applications/actions';
 import { getApplicationById } from '@/features/applications/data';
+import { requireUserId } from '@/features/auth/session';
 
 const EditApplicationPage = async (props: PageProps<'/applications/[id]/edit'>) => {
     const { id } = await props.params;
-    const application = await getApplicationById(id);
+    const userId = await requireUserId()
+    const application = await getApplicationById(userId, id);
 
     if (!application) {
         notFound();
